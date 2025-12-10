@@ -17,6 +17,41 @@
       --radius-xl: 1.5rem;
     }
 
+    /* Dark mode overrides */
+body.dark-mode {
+  --bg: #020617;
+  --card: #020617;
+  --accent: #60a5fa;      /* blue accent */
+  --accent-soft: #0b1120; /* soft dark background */
+  --accent-pink: #f9a8d4;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --shadow-soft: 0 22px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Tag pills */
+.meta-pill,
+.badge-pill {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+/* Links */
+a.project-link {
+  color: var(--accent);
+}
+
+body.dark-mode a.project-link {
+  color: #93c5fd;
+}
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,12 +59,13 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top left, #e0f2fe 0, #f7f7fb 40%, #ffe4f3 90%);
-      color: var(--text-main);
-      min-height: 100vh;
-    }
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #e0ecff 0, var(--bg) 55%);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
 
     .page-wrap {
       max-width: 1040px;
@@ -73,6 +109,33 @@
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
       gap: 24px;
     }
+
+    /* Dark mode toggle button */
+.theme-toggle {
+  margin-left: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+body.dark-mode .theme-toggle {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.9);
+}
 
     @media (max-width: 860px) {
       main {
@@ -450,14 +513,19 @@
 <body>
   <div class="page-wrap">
     <header>
-      <div class="logo">JD • Portfolio</div>
-      <nav>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#competitions">Competitions</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <div class="logo">JD • Portfolio</div>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#competitions">Competitions</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+    <span id="theme-toggle-icon">🌙</span>
+    <span id="theme-toggle-label">Dark</span>
+  </button>
+</header>
     </header>
 
     <main>
@@ -1071,9 +1139,37 @@
   </div>
 
   <script>
-    // auto-update year
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  // auto-update year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // dark mode toggle
+  const body = document.body;
+  const toggleBtn = document.getElementById("theme-toggle");
+  const icon = document.getElementById("theme-toggle-icon");
+  const label = document.getElementById("theme-toggle-label");
+
+  // load saved preference
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    body.classList.add("dark-mode");
+    icon.textContent = "☀️";
+    label.textContent = "Light";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const isDark = body.classList.toggle("dark-mode");
+
+    if (isDark) {
+      icon.textContent = "☀️";
+      label.textContent = "Light";
+      localStorage.setItem("theme", "dark");
+    } else {
+      icon.textContent = "🌙";
+      label.textContent = "Dark";
+      localStorage.setItem("theme", "light");
+    }
+  });
+</script>
 </body>
 </html>
 
